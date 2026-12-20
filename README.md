@@ -1,4 +1,5 @@
-# SK_canvas_ZK_studios · Flutter source preview
+# SK_canvas_ZK_studios
+SK_canvas_ZK_studios is a visual Flutter development framework featuring drag-and-drop UI design, customizable components, color pickers, reusable templates, team collaboration, and automatic Dart and Flutter code generation for cross-platform applications.
 
 **Studio is the editor. The sk_canvas_zk_studios library is the reusable SDK.** This project renders the editor directly in Flutter. It does not embed the older HTML application. The optional Node service supplies network operations, HTML releases and additional source adapters.
 
