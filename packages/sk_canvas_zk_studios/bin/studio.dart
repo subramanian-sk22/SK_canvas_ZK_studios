@@ -4,8 +4,10 @@ import 'dart:io';
 import 'dart:isolate';
 
 Future<void> main(List<String> args) async {
+  args = List.of(args);
+  final compact = args.remove('--compact');
   const help =
-      'dart run sk_canvas_zk_studios:studio [chrome | device | apk | web]';
+      'dart run sk_canvas_zk_studios:studio [--compact] [chrome | device | apk | web]';
   if (args.length > 1 ||
       (args.isNotEmpty &&
           !['chrome', 'device', 'apk', 'web'].contains(args.first))) {
@@ -67,10 +69,21 @@ Future<void> main(List<String> args) async {
       throw StateError('Missing SDK path in example.');
     File('${app.path}/pubspec.yaml').writeAsStringSync(
         template.replaceFirst('path: ../', 'path: ${jsonEncode(sdk.path)}'));
-    for (final file
-        in Directory('${sdk.path}/example/lib').listSync().whereType<File>()) {
-      if (file.path.endsWith('.dart'))
-        file.copySync('${app.path}/lib/${file.uri.pathSegments.last}');
+    final example = Directory('${sdk.path}/example');
+    for (final folder in ['lib', 'assets']) {
+      final from = Directory('${example.path}/$folder');
+      for (final file in from
+          .listSync(recursive: true, followLinks: false)
+          .whereType<File>()) {
+        final relative = file.path.substring(example.path.length);
+        final dest = File('${app.path}$relative');
+        dest.parent.createSync(recursive: true);
+        file.copySync(dest.path);
+      }
+    }
+    if (compact) {
+      File('${app.path}/lib/main.dart').writeAsStringSync(
+          "import 'compact.dart' as editor;\nvoid main() => editor.main();\n");
     }
     final gradle = File('${app.path}/android/build.gradle.kts');
     if (gradle.existsSync()) {
@@ -82,9 +95,12 @@ Future<void> main(List<String> args) async {
     final manifest =
         File('${app.path}/android/app/src/main/AndroidManifest.xml');
     if (manifest.existsSync()) {
-      manifest.writeAsStringSync(manifest.readAsStringSync().replaceFirst(
-          'android:label="sk_canvas_studio"',
-          'android:label="SK Canvas Studio"'));
+      manifest.writeAsStringSync(manifest
+          .readAsStringSync()
+          .replaceFirst('<application',
+              '<uses-permission android:name="android.permission.INTERNET"/>\n    <application')
+          .replaceFirst('android:label="sk_canvas_studio"',
+              'android:label="SK Canvas Studio"'));
     }
     final mac = Directory('${app.path}/macos/Runner');
     if (mac.existsSync()) {
@@ -92,10 +108,19 @@ Future<void> main(List<String> args) async {
           .listSync()
           .whereType<File>()
           .where((f) => f.path.endsWith('.entitlements'))) {
-        if (f.readAsStringSync().contains('files.user-selected.read-write'))
-          continue;
-        f.writeAsStringSync(f.readAsStringSync().replaceFirst('</dict>',
-            '<key>com.apple.security.files.user-selected.read-write</key><true/></dict>'));
+        var xml = f.readAsStringSync();
+        for (final entitlement in [
+          'network.client',
+          'files.user-selected.read-write'
+        ]) {
+          final key = 'com.apple.security.$entitlement';
+          if (!xml.contains(key))
+            xml = xml.replaceFirst('</dict>', '<key>$key</key><true/></dict>');
+        }
+        f.writeAsStringSync(xml.replaceAll(
+            RegExp(
+                r'<key>com\.apple\.security\.files\.user-selected\.read-only</key>\s*<true\s*/>'),
+            ''));
       }
     }
     try {

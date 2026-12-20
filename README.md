@@ -4,7 +4,7 @@
 
 A visual development framework and Flutter UI builder for creating free-position interfaces, reusable components and portable Flutter source code.
 
-**Version 0.3.1** · Flutter · Dart · Node.js · MIT-licensed SDK
+**Version 0.4.0** · Flutter · Dart · Node.js · MIT-licensed SDK
 
 ## Quick start
 
@@ -33,24 +33,24 @@ Run these commands from the repository root.
 
 | Goal | Bash command |
 | --- | --- |
-| Compact visual editor in Chrome | `bash Start-Builder.command chrome` |
-| Compact editor on a connected device | `bash Start-Builder.command device` |
-| Build compact editor Android test APK | `bash Start-Builder.command apk` |
-| Build compact editor for web hosting | `bash Start-Builder.command web` |
+| Packaged Studio in Chrome | `bash Start-Builder.command chrome` |
+| Packaged Studio on a connected device | `bash Start-Builder.command device` |
+| Build packaged Studio Android test APK | `bash Start-Builder.command apk` |
+| Build packaged Studio for web hosting | `bash Start-Builder.command web` |
 | Full Studio in Chrome | `bash Start-Web.command` |
 | Full Studio on macOS | `bash Start-Studio.command` |
 | Full Studio with local team server | `bash Start-Team.command` |
 | Server regression tests | `node server/test.js` |
 | SDK release checks | `bash publish.sh check` |
 
-The full Studio preparation script generates missing Flutter platform runners while retaining the checked-in Dart source. The compact launcher creates a temporary Flutter app and copies the included example into it. Neither launcher publishes a package or deploys it remotely.
+The full Studio preparation script generates missing Flutter platform runners while retaining the checked-in Dart source. The package launcher creates a temporary Flutter app and copies the included example into it. Neither launcher publishes a package or deploys it remotely.
 
 ### Install as a Flutter dependency
 
-From an existing Flutter application, install the available hosted package and launch its compact editor.
+From an existing Flutter application, install the available hosted package and launch the full editor (0.4.0 or later).
 
 ```bash
-flutter pub add sk_canvas_zk_studios
+flutter pub add sk_canvas_zk_studios:^0.4.0
 dart run sk_canvas_zk_studios:studio
 ```
 
@@ -353,7 +353,7 @@ Create a new branch name for each change. Work in the source directories below a
 | Add a template | `packages/sk_canvas_zk_studios/lib/src/samples.dart` and its sample tests. |
 | Improve color or code preview controls | `packages/sk_canvas_zk_studios/lib/src/studio_controls.dart` |
 | Improve generated source | `packages/sk_canvas_zk_studios/lib/src/source_export.dart` and export tests. |
-| Improve compact builder UI | `packages/sk_canvas_zk_studios/example/lib/main.dart` |
+| Improve compact builder UI | `packages/sk_canvas_zk_studios/example/lib/compact.dart` |
 | Improve full Studio UI or collaboration | `studio/lib/` |
 | Improve backend or framework adapters | `server/` and `server/test.js` |
 
@@ -396,7 +396,9 @@ GitHub Actions runs the server suite, Flutter checks and tests, compiles Studio 
 | 0.1.0 | Reusable canvas project model, Flutter renderer, editor, seven layer types, eleven shapes, callbacks and embedded assets. |
 | 0.2.0 | Terminal builder, screen presets, custom sizes, visual color selection, canvas backgrounds and Flutter/Dart/JSON preview, copy and download. |
 | 0.3.0 | Five permanent sample screens, visual template previews, fresh editable copies and regression tests. |
-| **0.3.1** | Fixed unresolved imports in generated asset copies by bundling the renderer as a text asset, excluded generated directories from analysis and added renderer synchronization validation. |
+| 0.3.1 | Fixed unresolved imports in generated asset copies by bundling the renderer as a text asset, excluded generated directories from analysis and added renderer synchronization validation. |
+
+Version **0.4.0** bundles the full Studio client and assets in the SDK example. Run `bash Start-Builder.command --compact chrome` for the compact editor. Keep the files in `example/lib/full/` and `example/assets/` synchronized with the equivalent Studio sources before publishing.
 
 See the [SDK changelog](packages/sk_canvas_zk_studios/CHANGELOG.md) for the versioned package changes.
 
@@ -411,7 +413,7 @@ bash publish.sh check
 bash publish.sh publish
 ```
 
-The second command repeats validation, prompts for Google authentication and requests confirmation before publishing the reusable SDK and its example. The full Studio application and backend remain separate from the pub.dev package. Review all proposed files, warnings and version hints before confirming publication.
+The second command repeats validation, prompts for Google authentication and requests confirmation before publishing the reusable SDK and its example. The package includes the full Studio client. The backend is separate. Review all proposed files, warnings and version hints before confirming publication.
 
 After merging changes to the GitHub main branch, optionally create a version tag and a GitHub Release for the tested version. Attach generated APKs to Releases when appropriate. The APKs should remain outside ordinary source commits.
 
@@ -445,6 +447,6 @@ bash Start-Web.command
 
 ## License
 
-The reusable Flutter SDK and its bundled example are available under the [MIT license](packages/sk_canvas_zk_studios/LICENSE). The separate full Studio application and server are outside the scope of that license. See the [repository license scope](LICENSE).
+The reusable Flutter SDK and its bundled example are available under the [MIT license](packages/sk_canvas_zk_studios/LICENSE). The full Studio client is included under MIT. The server is outside that license. See the [repository license scope](LICENSE).
 
 Maintained by **Subramanian K** · [GitHub profile](https://github.com/subramanian-sk22).

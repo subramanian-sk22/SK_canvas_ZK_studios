@@ -1,8 +1,8 @@
 Scope of this license
 
-The MIT license below applies only to the reusable Flutter package in
-packages/sk_canvas_zk_studios/ and its bundled example. The separate Studio
-application and server are outside the scope of this license.
+The MIT license below applies to the Flutter SDK, the full Studio client,
+the compact editor and their bundled examples. The Node.js backend in
+server/ is outside its scope.
 
 MIT License
 

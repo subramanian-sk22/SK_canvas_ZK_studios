@@ -1,33 +1,30 @@
 # SK_canvas_ZK_studios
 
-Build free-position screens in Flutter from SK_canvas_ZK_studios v3 JSON or construct layers in Dart. The SDK contains Flutter widgets and a project model. No server or WebView is required.
+Build a screen visually, preview it, and export standalone Flutter source. Version 0.4.0 launches the full Flutter Studio editor by default.
 
-## Launch the visual editor (0.3.0)
+## Start in Chrome
 
-Choose any of five reusable starter screens: Sign in, Dashboard, Product, Profile or Study room. Each fixed sample is 390 × 844 logical pixels and opens a fresh editable copy. The Samples button reopens the gallery. A blank canvas with a custom size remains available. Samples are visual mockups; authentication, purchasing and other business logic are not connected.
-
-In an existing Flutter project that depends on this package, run the command below. Adding the dependency alone does not open an app.
+Run these commands in an existing Flutter project with Flutter on your PATH.
 
 ```bash
-dart run sk_canvas_zk_studios:studio
+flutter pub add sk_canvas_zk_studios:^0.4.0
+dart run sk_canvas_zk_studios:studio chrome
 ```
 
-Select Chrome, a connected device, or a debug Android APK. The launcher builds the bundled example in a temporary folder using Flutter on PATH. Pass chrome, device, apk or web to skip the menu. The apk and web commands save the output in your current folder. Use Android SDK API 36 or later for Android. For iOS configure Xcode signing.
+Run without a target for an interactive menu. Use `device` for a connected Flutter device, `apk` for a debug Android APK or `web` for a web release build. To keep using the smaller editor, run `dart run sk_canvas_zk_studios:studio --compact chrome`.
 
-1. Pick a phone, tablet, desktop or custom size.
-2. Drag or tap components, move them and resize with handles. Select Fill, Text or Canvas color and choose a color visually.
-3. Press Code to preview, copy or download a standalone Flutter main.dart, a Dart model or JSON. Save JSON to reopen the design. In-memory changes are lost on exit.
-4. Paste main.dart into a new Flutter app with Material icons enabled. The screen scales as a unit. Add your own navigation and business logic.
+1. Choose Sign in, Dashboard, Product, Profile, Study room or a blank canvas.
+2. Drag layers into place. Adjust colors, dimensions, fonts and icons in the properties panel.
+3. Preview the design. Use **View code** to copy Flutter source, Dart data or JSON.
+4. Save your JSON before closing. Browser drafts depend on the browser profile and origin, which may change between launches.
 
-The compact editor uses the example's plugins. Importing the renderer in your app does not require those plugins. The full team Studio is separate.
+The launcher creates a temporary Flutter project with its own plugin dependencies. Initial setup may require network access. The Android build uses API 36 or newer. Device targets require the corresponding Flutter toolchain.
 
-## Installation from pub.dev
+## Local and connected features
 
-Once the package is published, run the following in a Flutter app.
+The package includes the full Studio client, component kits, local asset imports, five templates and code generation. Generated Flutter screens preserve layout and example interactions. Add navigation and application logic in your app.
 
-```bash
-flutter pub add sk_canvas_zk_studios
-```
+Team workspaces, the shared marketplace, server-backed web exports and private deployments require a separate compatible Node.js service. Browser clients must be served from its origin. See the [team setup guide](https://github.com/subramanian-sk22/SK_canvas_ZK_studios#team-collaboration-and-hosting). The server and private data are excluded from this package.
 
 ## Local dependency
 

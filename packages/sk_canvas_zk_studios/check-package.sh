@@ -6,6 +6,14 @@ if ! cmp -s lib/src/canvas.dart lib/src/canvas_source.txt; then
   echo 'Renderer text asset is stale. Run cp lib/src/canvas.dart lib/src/canvas_source.txt' >&2
   exit 1
 fi
+if [[ -d ../../studio/lib ]]; then
+  for name in assets browser collaboration device main source_export team tools transport; do
+    cmp "../../studio/lib/$name.dart" "example/lib/full/$name.dart"
+  done
+  for name in sample.json indigo.bkit; do
+    cmp "../../studio/assets/$name" "example/assets/$name"
+  done
+fi
 flutter pub get
 dart format --output=none --set-exit-if-changed bin lib test example/lib example/test
 flutter analyze --no-pub --no-fatal-infos bin lib test example/lib example/test

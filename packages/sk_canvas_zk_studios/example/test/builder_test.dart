@@ -3,7 +3,7 @@ import 'package:sk_canvas_zk_studios/studio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sk_canvas_zk_studios/sk_canvas_zk_studios.dart';
-import 'package:sk_canvas_zk_studios_example/main.dart' as app;
+import 'package:sk_canvas_zk_studios_example/compact.dart' as app;
 
 void main() {
   testWidgets('Ready-made sample opens as an editable copy', (tester) async {

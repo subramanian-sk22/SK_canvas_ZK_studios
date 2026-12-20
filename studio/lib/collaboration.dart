@@ -74,8 +74,7 @@ extension StudioTeam on _StudioState {
           status = 'Sync paused · open Team';
           if (e.toString().contains('denied') ||
               e.toString().contains('unavailable') ||
-              e.toString().contains('Sign in'))
-            conflict = true;
+              e.toString().contains('Sign in')) conflict = true;
         });
     } finally {
       syncing = false;
@@ -166,12 +165,16 @@ extension StudioTeam on _StudioState {
       });
       return;
     }
-    final op = await menu('${team.user} · ${team.role}', [
-      if (conflict) 'Reload shared version',
-      'Download my JSON',
-      if (team.owner) 'Manage members',
-      'Leave workspace',
-    ], detail: '$status. Save your JSON before discarding any unsynced edits.');
+    final op = await menu(
+        '${team.user} · ${team.role}',
+        [
+          if (conflict) 'Reload shared version',
+          'Download my JSON',
+          if (team.owner) 'Manage members',
+          'Leave workspace',
+        ],
+        detail:
+            '$status. Save your JSON before discarding any unsynced edits.');
     if (op == null) return;
     if (op == 'Download my JSON') return saveText('backup.json', p.encode());
     if (op == 'Leave workspace') {
@@ -235,7 +238,8 @@ extension StudioTeam on _StudioState {
     final choice = await menu(
       'Marketplace',
       [if (team.owner) 'Publish this canvas', ...labels],
-      detail: 'Kits are visible across this server. Installed copies appear under Kits.',
+      detail:
+          'Kits are visible across this server. Installed copies appear under Kits.',
     );
     if (choice == null) return;
     if (choice == 'Publish this canvas') {
@@ -254,10 +258,13 @@ extension StudioTeam on _StudioState {
       return;
     }
     final entry = entries[labels.indexOf(choice)];
-    final op = await menu(entry['name'], [
-      'Install',
-      if (entry['own'] == true) 'Unpublish',
-    ], detail: entry['license']);
+    final op = await menu(
+        entry['name'],
+        [
+          'Install',
+          if (entry['own'] == true) 'Unpublish',
+        ],
+        detail: entry['license']);
     if (op == null) return;
     if (op == 'Unpublish') {
       await team.call('unpublish', {'id': entry['id']});
@@ -290,7 +297,8 @@ extension StudioTeam on _StudioState {
         if (team.owner) ...labels,
         if (team.owner && result['active'] != null) 'Take offline',
       ],
-      detail: 'Only signed-in workspace members can open this link. Sign in through the browser first.',
+      detail:
+          'Only signed-in workspace members can open this link. Sign in through the browser first.',
     );
     if (op == null) return;
     if (op == 'Deploy current version') {

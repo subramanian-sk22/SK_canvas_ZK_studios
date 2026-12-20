@@ -1,3 +1,9 @@
+## 0.4.0
+
+- Launch the full Flutter Studio client by default, including asset imports, design kits, draft storage, workspace controls and generated code preview.
+- Keep the compact editor available with `--compact`.
+- Include the sample design, Indigo kit and full editor tests. Connected features require a separate team server.
+
 ## 0.3.1
 
 - Bundle the standalone export renderer as text to avoid false unresolved imports in generated Flutter assets.

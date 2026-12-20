@@ -1,7 +1,7 @@
 name: sk_canvas_zk_studios_app
 description: SK_canvas_ZK_studios native Flutter visual editor.
 publish_to: none
-version: 0.3.1+4
+version: 0.4.0+5
 environment:
   sdk: '>=3.5.0 <4.0.0'
 dependencies:

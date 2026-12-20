@@ -2,7 +2,7 @@
 
 From the project root, run `bash publish.sh check` for validation or `bash publish.sh publish` to validate, sign in and start interactive publication.
 
-Only this package directory belongs on pub.dev. It is MIT licensed. Check the author attribution, package name availability and rights to redistribute the files before release. Version 0.3.0 includes the compact example editor, SDK and CLI. Review all three before releasing. No hosted release is claimed.
+Only this package directory belongs on pub.dev. It is MIT licensed. Check the author attribution, package name availability and rights to redistribute the files before release. Version 0.4.0 includes the full Studio client, compact editor, SDK and CLI. Review all three before releasing. No hosted release is claimed.
 
 1. Install Flutter stable. Run bash check-package.sh in this directory. This resolves dependencies, checks Dart formatting, analyzes the library, runs the tests and validates a publication dry run. Check the entire file list and address warnings. Add your actual public repository URL to pubspec.yaml when available.
 2. Sign in to the Google account that should own the package using dart pub login. Never put the credentials in this repository.

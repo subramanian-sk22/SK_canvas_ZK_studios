@@ -11,3 +11,7 @@ build/
 **/ephemeral/
 check-package.sh
 PUBLISHING.md
+
+sk_canvas_web_*/
+*.apk
+*.aab

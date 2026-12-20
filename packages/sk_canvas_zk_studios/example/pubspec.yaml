@@ -3,6 +3,9 @@ publish_to: none
 environment:
   sdk: '>=3.5.0 <4.0.0'
 dependencies:
+  http: ^1.2.2
+  shared_preferences: ^2.3.2
+  flutter_svg: ^2.0.10
   file_picker: ^8.3.7
   web: ^1.1.0
   flutter:
@@ -12,6 +15,8 @@ dependencies:
 flutter:
   uses-material-design: true
   assets:
+    - assets/sample.json
+    - assets/indigo.bkit
     - packages/sk_canvas_zk_studios/src/canvas_source.txt
 dev_dependencies:
   flutter_test:
