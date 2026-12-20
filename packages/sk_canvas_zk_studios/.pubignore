@@ -1,0 +1,13 @@
+.dart_tool/
+build/
+.pub/
+*.lock
+.env*
+*.key
+*.pem
+*.token
+.idea/
+.DS_Store
+**/ephemeral/
+check-package.sh
+PUBLISHING.md

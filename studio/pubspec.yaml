@@ -1,0 +1,25 @@
+name: sk_canvas_zk_studios_app
+description: SK_canvas_ZK_studios native Flutter visual editor.
+publish_to: none
+version: 0.3.0+3
+environment:
+  sdk: '>=3.5.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  sk_canvas_zk_studios:
+    path: ../packages/sk_canvas_zk_studios
+  web: ^1.1.0
+  http: ^1.2.2
+  shared_preferences: ^2.3.2
+  file_picker: ^8.3.7
+  flutter_svg: ^2.0.10
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true
+  assets:
+    - packages/sk_canvas_zk_studios/src/canvas.dart
+    - assets/sample.json
+    - assets/indigo.bkit

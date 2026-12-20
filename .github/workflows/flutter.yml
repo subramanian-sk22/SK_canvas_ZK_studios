@@ -1,0 +1,37 @@
+name: Check SKCanvas Flutter
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  studio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - run: node server/test.js
+      - name: Fetch Flutter stable
+        run: |
+          git clone --depth 1 --branch stable https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - run: bash prepare.sh web
+      - name: Check the editor
+        working-directory: studio
+        run: |
+          flutter analyze --no-fatal-infos lib test
+          flutter test
+          flutter build web --release
+      - name: Save compiled editor
+        uses: actions/upload-artifact@v4
+        with:
+          name: sk_canvas_zk_studios-studio-web
+          path: studio/build/web/
+          if-no-files-found: error
+      - name: SDK tests and pub.dev dry run
+        run: bash packages/sk_canvas_zk_studios/check-package.sh

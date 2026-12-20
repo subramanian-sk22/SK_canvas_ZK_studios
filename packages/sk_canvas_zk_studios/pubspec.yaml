@@ -1,0 +1,12 @@
+name: sk_canvas_zk_studios
+description: Build, edit and render free-position Flutter canvases from SK_canvas_ZK_studios projects with portable layers, reusable designs and custom actions.
+version: 0.3.0
+environment:
+  sdk: '>=3.5.0 <4.0.0'
+  flutter: '>=3.24.0'
+dependencies:
+  flutter:
+    sdk: flutter
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

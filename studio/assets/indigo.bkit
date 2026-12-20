@@ -1,0 +1,75 @@
+{
+  "format": "bogan-kit-1",
+  "name": "Indigo actions",
+  "version": "1.0.0",
+  "items": [
+    {
+      "format": "bogan-component-1",
+      "name": "Start session",
+      "block": {
+        "type": "Button",
+        "points": "0,0 80,0 100,50 80,100 0,100 15,50",
+        "text": "Start session",
+        "x": 24,
+        "y": 472,
+        "w": 198,
+        "h": 52,
+        "font": 15,
+        "shape": "Rounded",
+        "fill": "#5542ce",
+        "ink": "#ffffff",
+        "look": "Solid",
+        "radius": 14,
+        "icon": "Play",
+        "only": false,
+        "align": "center",
+        "message": "Session started",
+        "id": "9fde409b-6ad1-444f-90bb-c34e87aee7be"
+      },
+      "assets": {}
+    },
+    {
+      "format": "bogan-component-1",
+      "name": "Later",
+      "block": {
+        "type": "Button",
+        "points": "0,0 80,0 100,50 80,100 0,100 15,50",
+        "text": "Later",
+        "x": 236,
+        "y": 472,
+        "w": 130,
+        "h": 52,
+        "font": 15,
+        "shape": "Rounded",
+        "fill": "#5542ce",
+        "ink": "#5542ce",
+        "look": "Outline",
+        "radius": 14,
+        "icon": "None",
+        "only": false,
+        "align": "center",
+        "message": "Maybe later",
+        "id": "bf5f3ac2-d662-4c41-8dfb-df976ba7a887"
+      },
+      "assets": {}
+    }
+  ],
+  "styles": [
+    {
+      "fill": "#5542ce",
+      "ink": "#ffffff",
+      "font": 15,
+      "radius": 14,
+      "shape": "Rounded",
+      "look": "Solid",
+      "align": "center",
+      "points": "0,0 80,0 100,50 80,100 0,100 15,50"
+    }
+  ],
+  "theme": [
+    "#5145cf",
+    "#181536",
+    "#f1eeff",
+    "#ffffff"
+  ]
+}

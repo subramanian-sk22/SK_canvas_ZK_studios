@@ -1,0 +1,10 @@
+// file_picker 8 targets 34 while its Android lifecycle dependency requires 36.
+subprojects { sub ->
+    if (sub.name == "file_picker") {
+        sub.pluginManager.withPlugin("com.android.library") {
+            sub.androidComponents.finalizeDsl { dsl ->
+                if ((dsl.compileSdk ?: 0) < 36) dsl.compileSdk = 36
+            }
+        }
+    }
+}
