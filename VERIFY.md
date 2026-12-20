@@ -2,6 +2,12 @@
 
 The server suite exercised Node request handlers using in-memory requests. It checked account roles, session ending, workspace membership and revocation, state polling, revision conflicts, kit sharing, web export adapters and access to private releases. See server-tests.txt. No listener, real device or external account was involved.
 
+SDK 0.3.1 local verification
+
+- Fixed analyzer errors from a standalone copy of canvas.dart in compiled assets by bundling a synchronized canvas_source.txt instead. Root and package analyzer configurations exclude generated build directories.
+- All 15 SDK, compact builder and Studio tests passed. Studio web compiled with the new text asset. The regenerated Study room standalone export compiled. SDK and Studio analysis reported informational notices only. Material imports remain for compatibility with Flutter 3.24+.
+- Pub dry-run completed with the optional repository warning. The archive includes canvas_source.txt. No publication or GitHub push was performed.
+
 SDK 0.3.0 local verification
 
 - Eight SDK tests, three compact builder tests and four full Studio tests passed (15 total). Five sample screens were validated for layer bounds, JSON round trips, export data and independent copies. A mobile widget test opened a sample and reopened the gallery.

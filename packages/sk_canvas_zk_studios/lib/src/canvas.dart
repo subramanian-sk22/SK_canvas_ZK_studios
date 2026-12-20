@@ -191,7 +191,8 @@ class _CanvasState extends State<SKCanvas> {
               base64Decode((asset['data'] as String).split(',').last),
               width: iconSize,
               height: iconSize,
-              errorBuilder: (_, __, ___) => const Icon(Icons.broken_image),
+              errorBuilder: (context, error, stackTrace) =>
+                  const Icon(Icons.broken_image),
             );
       content = Row(
         mainAxisSize: t == 'Field' ? MainAxisSize.max : MainAxisSize.min,
@@ -222,11 +223,12 @@ class _CanvasState extends State<SKCanvas> {
       ),
       child: content,
     );
-    if (look == 'Outline')
+    if (look == 'Outline') {
       body = CustomPaint(
         foregroundPainter: _Stroke(path, t == 'Field' ? ink : fill),
         child: body,
       );
+    }
     if (t == 'Button') {
       body = Semantics(
         button: true,

@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'project.dart';
 
-const rendererAsset = 'packages/sk_canvas_zk_studios/src/canvas.dart';
+const rendererAsset = 'packages/sk_canvas_zk_studios/src/canvas_source.txt';
 
 // JSON literals also work in Dart after escaping string interpolation.
 String _literal(Object value) =>

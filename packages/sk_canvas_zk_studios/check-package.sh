@@ -2,6 +2,10 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 command -v flutter >/dev/null || { echo 'Flutter SDK required. Nothing was published.'; exit 2; }
+if ! cmp -s lib/src/canvas.dart lib/src/canvas_source.txt; then
+  echo 'Renderer text asset is stale. Run cp lib/src/canvas.dart lib/src/canvas_source.txt' >&2
+  exit 1
+fi
 flutter pub get
 dart format --output=none --set-exit-if-changed bin lib test example/lib example/test
 flutter analyze --no-pub --no-fatal-infos bin lib test example/lib example/test

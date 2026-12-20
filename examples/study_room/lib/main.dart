@@ -50,7 +50,7 @@ const canvasModel = <String, dynamic>{
       "only": false,
       "align": "center",
       "message": "Button tapped",
-      "id": "study_00"
+      "id": "study_00",
     },
     {
       "type": "Button",
@@ -70,7 +70,7 @@ const canvasModel = <String, dynamic>{
       "only": true,
       "align": "center",
       "message": "Settings selected",
-      "id": "study_01"
+      "id": "study_01",
     },
     {
       "type": "Text",
@@ -90,7 +90,7 @@ const canvasModel = <String, dynamic>{
       "only": false,
       "align": "left",
       "message": "Button tapped",
-      "id": "study_02"
+      "id": "study_02",
     },
     {
       "type": "Heading",
@@ -110,7 +110,7 @@ const canvasModel = <String, dynamic>{
       "only": false,
       "align": "left",
       "message": "Button tapped",
-      "id": "study_03"
+      "id": "study_03",
     },
     {
       "type": "Text",
@@ -130,7 +130,7 @@ const canvasModel = <String, dynamic>{
       "only": false,
       "align": "left",
       "message": "Button tapped",
-      "id": "study_04"
+      "id": "study_04",
     },
     {
       "type": "Card",
@@ -150,7 +150,7 @@ const canvasModel = <String, dynamic>{
       "only": false,
       "align": "left",
       "message": "Button tapped",
-      "id": "study_05"
+      "id": "study_05",
     },
     {
       "type": "Shape",
@@ -170,7 +170,7 @@ const canvasModel = <String, dynamic>{
       "only": false,
       "align": "center",
       "message": "Button tapped",
-      "id": "study_06"
+      "id": "study_06",
     },
     {
       "type": "Text",
@@ -190,7 +190,7 @@ const canvasModel = <String, dynamic>{
       "only": false,
       "align": "left",
       "message": "Button tapped",
-      "id": "study_07"
+      "id": "study_07",
     },
     {
       "type": "Field",
@@ -210,7 +210,7 @@ const canvasModel = <String, dynamic>{
       "only": false,
       "align": "left",
       "message": "Button tapped",
-      "id": "study_08"
+      "id": "study_08",
     },
     {
       "type": "Button",
@@ -230,7 +230,7 @@ const canvasModel = <String, dynamic>{
       "only": false,
       "align": "center",
       "message": "Session started",
-      "id": "study_09"
+      "id": "study_09",
     },
     {
       "type": "Button",
@@ -250,7 +250,7 @@ const canvasModel = <String, dynamic>{
       "only": false,
       "align": "center",
       "message": "Maybe later",
-      "id": "study_10"
+      "id": "study_10",
     },
     {
       "type": "Button",
@@ -270,10 +270,10 @@ const canvasModel = <String, dynamic>{
       "only": false,
       "align": "center",
       "message": "Button tapped",
-      "id": "study_11"
-    }
+      "id": "study_11",
+    },
   ],
-  "assets": {}
+  "assets": {},
 };
 
 typedef SKCanvasMap = Map<String, dynamic>;
@@ -282,31 +282,33 @@ const skCanvasPaths = <String, String>{
   "Hexagon": "20,0 80,0 100,50 80,100 20,100 0,50",
   "Triangle": "50,0 100,100 0,100",
   "Star": "50,0 62,35 100,36 70,59 81,100 50,76 19,100 30,59 0,36 38,35",
-  "Arrow": "0,25 60,25 60,0 100,50 60,100 60,75 0,75"
+  "Arrow": "0,25 60,25 60,0 100,50 60,100 60,75 0,75",
 };
 
 class SKCanvasProject {
+  String get background => canvasModel['background'] ?? '#ffffff';
   double get width => (canvasModel['width'] as num).toDouble();
   double get height => (canvasModel['height'] as num).toDouble();
   final assets = SKCanvasMap.from(canvasModel['assets'] as Map);
   final layers = (canvasModel['blocks'] as List).cast<SKCanvasMap>();
 }
 
-void main() => runApp(MaterialApp(
-  title: canvasModel['name'] as String,
-  debugShowCheckedModeBanner: false,
-  home: Scaffold(
-    body: SafeArea(
-      child: Center(
-        child: FittedBox(
-          fit: BoxFit.contain,
-          child: SKCanvas(project: SKCanvasProject()),
+void main() => runApp(
+  MaterialApp(
+    title: canvasModel['name'] as String,
+    debugShowCheckedModeBanner: false,
+    home: Scaffold(
+      body: SafeArea(
+        child: Center(
+          child: FittedBox(
+            fit: BoxFit.contain,
+            child: SKCanvas(project: SKCanvasProject()),
+          ),
         ),
       ),
     ),
   ),
-));
-
+);
 
 /// Icons understood by both the Flutter and browser project formats.
 const skCanvasIcons = <String, IconData?>{
@@ -339,23 +341,22 @@ class _Path extends CustomClipper<Path> {
     if (s == 'Circle' || s == 'Oval') return Path()..addOval(r);
     final String? points = s == 'Custom' ? layer['points'] : skCanvasPaths[s];
     if (points != null) {
-      return Path()
-        ..addPolygon(
-          points.trim().split(RegExp(r'\s+')).map((pair) {
-            final xy = pair.split(',');
-            return Offset(
-              double.parse(xy.first) * size.width / 100,
-              double.parse(xy.last) * size.height / 100,
-            );
-          }).toList(),
-          true,
-        );
+      return Path()..addPolygon(
+        points.trim().split(RegExp(r'\s+')).map((pair) {
+          final xy = pair.split(',');
+          return Offset(
+            double.parse(xy.first) * size.width / 100,
+            double.parse(xy.last) * size.height / 100,
+          );
+        }).toList(),
+        true,
+      );
     }
     final radius = s == 'Rounded'
         ? _num(layer['radius'])
         : s == 'Pill'
-            ? size.shortestSide / 2
-            : 0.0;
+        ? size.shortestSide / 2
+        : 0.0;
     return Path()
       ..addRRect(RRect.fromRectAndRadius(r, Radius.circular(radius)));
   }
@@ -434,8 +435,8 @@ class _CanvasState extends State<SKCanvas> {
     final align = b['align'] == 'center'
         ? Alignment.center
         : b['align'] == 'right'
-            ? Alignment.centerRight
-            : Alignment.centerLeft;
+        ? Alignment.centerRight
+        : Alignment.centerLeft;
     final style = TextStyle(
       color: ink,
       fontSize: _num(b['font']),
@@ -443,8 +444,8 @@ class _CanvasState extends State<SKCanvas> {
       fontWeight: t == 'Heading'
           ? FontWeight.w800
           : t == 'Button' || t == 'Card'
-              ? FontWeight.w600
-              : FontWeight.normal,
+          ? FontWeight.w600
+          : FontWeight.normal,
     );
     final asset = widget.project.assets[b['iconId']];
     final iconSize = math.min(
@@ -472,7 +473,8 @@ class _CanvasState extends State<SKCanvas> {
               base64Decode((asset['data'] as String).split(',').last),
               width: iconSize,
               height: iconSize,
-              errorBuilder: (_, __, ___) => const Icon(Icons.broken_image),
+              errorBuilder: (context, error, stackTrace) =>
+                  const Icon(Icons.broken_image),
             );
       content = Row(
         mainAxisSize: t == 'Field' ? MainAxisSize.max : MainAxisSize.min,
@@ -489,8 +491,8 @@ class _CanvasState extends State<SKCanvas> {
     final background = look == 'Outline' || look == 'Text'
         ? Colors.transparent
         : look == 'Tinted'
-            ? fill.withAlpha(36)
-            : fill;
+        ? fill.withAlpha(36)
+        : fill;
     Widget body = Container(
       color: background,
       alignment: align,
@@ -498,16 +500,17 @@ class _CanvasState extends State<SKCanvas> {
         t == 'Card'
             ? 12
             : t == 'Field'
-                ? 8
-                : 0,
+            ? 8
+            : 0,
       ),
       child: content,
     );
-    if (look == 'Outline')
+    if (look == 'Outline') {
       body = CustomPaint(
         foregroundPainter: _Stroke(path, t == 'Field' ? ink : fill),
         child: body,
       );
+    }
     if (t == 'Button') {
       body = Semantics(
         button: true,
@@ -546,11 +549,11 @@ class _CanvasState extends State<SKCanvas> {
 
   @override
   Widget build(BuildContext context) => SizedBox(
-        width: widget.project.width,
-        height: widget.project.height,
-        child: ColoredBox(
-          color: Colors.white,
-          child: Stack(children: widget.project.layers.map(tile).toList()),
-        ),
-      );
+    width: widget.project.width,
+    height: widget.project.height,
+    child: ColoredBox(
+      color: _color(widget.project.background),
+      child: Stack(children: widget.project.layers.map(tile).toList()),
+    ),
+  );
 }

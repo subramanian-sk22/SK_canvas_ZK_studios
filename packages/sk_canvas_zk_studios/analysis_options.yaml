@@ -1,6 +1,14 @@
 # Keep SDK checks independent of the enclosing Flutter app's dev dependencies.
 analyzer:
   exclude:
+    - '**/build/**'
+    - '**/.dart_tool/**'
+    - '**/android/**'
+    - '**/ios/**'
+    - '**/macos/**'
+    - '**/linux/**'
+    - '**/windows/**'
+    - '**/web/**'
     - build/**
 linter:
   rules:

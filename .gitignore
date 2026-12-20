@@ -98,7 +98,6 @@ sk_canvas_web_*/
 /test/
 /pubspec.yaml
 /pubspec.lock
-/analysis_options.yaml
 /*.iml
 /server-tests.txt
 

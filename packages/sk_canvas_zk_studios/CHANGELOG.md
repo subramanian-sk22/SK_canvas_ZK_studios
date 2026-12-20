@@ -1,3 +1,8 @@
+## 0.3.1
+
+- Bundle the standalone export renderer as text to avoid false unresolved imports in generated Flutter assets.
+- Exclude generated build files from analysis and verify the renderer text stays synchronized with the SDK.
+
 ## 0.3.0
 
 - Added five built-in mobile starter screens with visual previews.

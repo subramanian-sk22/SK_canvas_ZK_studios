@@ -12,7 +12,7 @@ dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - packages/sk_canvas_zk_studios/src/canvas.dart
+    - packages/sk_canvas_zk_studios/src/canvas_source.txt
 dev_dependencies:
   flutter_test:
     sdk: flutter
